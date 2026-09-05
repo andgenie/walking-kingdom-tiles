@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "_comment": "Small hand-built fixture for the golden test. Coordinates are plausible Tokyo-area locations but the geometries are simplified/invented for the test, not an exact extract of real OSM data (per docs/tile-data-license-research.md: real OSM downloads are not required in tests).",
+  "features": [
+    {
+      "type": "Feature",
+      "tags": { "leisure": "park", "name": "Test Park (fixture)" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [139.6940, 35.6690],
+            [139.6990, 35.6690],
+            [139.6990, 35.6740],
+            [139.6940, 35.6740],
+            [139.6940, 35.6690]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "tags": { "amenity": "place_of_worship", "name": "Test Shrine (fixture)" },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [139.6993, 35.6764]
+      }
+    },
+    {
+      "type": "Feature",
+      "tags": { "waterway": "river", "name": "Test River (fixture)" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [139.8010, 35.7100],
+          [139.8050, 35.7150]
+        ]
+      }
+    }
+  ]
+}

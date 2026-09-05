@@ -1,0 +1,133 @@
+{
+  "zoom": 14,
+  "gridSize": 128,
+  "_generated_by": "tool/tiles/.venv/bin/python3 (see generation snippet in tool/tiles/README.md '共有ベクタの再生成' section) using wk_category_tiles.mercator.cell_index/cell_bounds/tile_bounds",
+  "vectors": [
+    {
+      "name": "tokyo_station",
+      "lat": 35.681236,
+      "lon": 139.767125,
+      "x": 14552,
+      "y": 6451,
+      "cellX": 122,
+      "cellY": 84
+    },
+    {
+      "name": "far_away_point",
+      "lat": 35.0,
+      "lon": 139.0,
+      "x": 14518,
+      "y": 6489,
+      "cellX": 5,
+      "cellY": 85
+    },
+    {
+      "name": "japan_sw_corner",
+      "lat": 24.0,
+      "lon": 123.0,
+      "x": 13789,
+      "y": 7066,
+      "cellX": 110,
+      "cellY": 40
+    },
+    {
+      "name": "japan_se_corner",
+      "lat": 24.0,
+      "lon": 146.0,
+      "x": 14836,
+      "y": 7066,
+      "cellX": 79,
+      "cellY": 40
+    },
+    {
+      "name": "japan_nw_corner",
+      "lat": 46.0,
+      "lon": 123.0,
+      "x": 13789,
+      "y": 5828,
+      "cellX": 110,
+      "cellY": 102
+    },
+    {
+      "name": "japan_ne_corner",
+      "lat": 46.0,
+      "lon": 146.0,
+      "x": 14836,
+      "y": 5828,
+      "cellX": 79,
+      "cellY": 102
+    },
+    {
+      "name": "cell_boundary_west_minus_offset",
+      "lat": 35.681236,
+      "lon": 139.7670363379883,
+      "x": 14552,
+      "y": 6451,
+      "cellX": 121,
+      "cellY": 84
+    },
+    {
+      "name": "cell_boundary_west_plus_offset",
+      "lat": 35.681236,
+      "lon": 139.76703653798828,
+      "x": 14552,
+      "y": 6451,
+      "cellX": 122,
+      "cellY": 84
+    },
+    {
+      "name": "tile_boundary_west_minus_offset",
+      "lat": 35.681236,
+      "lon": 139.74609365,
+      "x": 14551,
+      "y": 6451,
+      "cellX": 127,
+      "cellY": 84
+    },
+    {
+      "name": "tile_boundary_west_plus_offset",
+      "lat": 35.681236,
+      "lon": 139.74609385,
+      "x": 14552,
+      "y": 6451,
+      "cellX": 0,
+      "cellY": 84
+    },
+    {
+      "name": "mercator_max_latitude_north",
+      "lat": 85.0511287798066,
+      "lon": 139.0,
+      "x": 14518,
+      "y": 0,
+      "cellX": 5,
+      "cellY": 0
+    },
+    {
+      "name": "mercator_max_latitude_south",
+      "lat": -85.0511287798066,
+      "lon": 139.0,
+      "x": 14518,
+      "y": 16383,
+      "cellX": 5,
+      "cellY": 127
+    },
+    {
+      "name": "clamped_lat_90",
+      "lat": 90.0,
+      "lon": 139.0,
+      "x": 14518,
+      "y": 0,
+      "cellX": 5,
+      "cellY": 0
+    },
+    {
+      "name": "clamped_lon_180",
+      "lat": 35.0,
+      "lon": 180.0,
+      "x": 0,
+      "y": 6489,
+      "cellX": 0,
+      "cellY": 85
+    }
+  ]
+}
