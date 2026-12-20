@@ -18,7 +18,8 @@ from pathlib import Path
 from shapely.geometry import LineString, box
 
 from wk_category_tiles.classify import GREEN_SPACE, SANCTUARY, WATERSIDE, buffer_meters
-from wk_category_tiles.mercator import tile_bounds
+from wk_category_tiles.mercator import lat_lon_to_tile, tile_bounds
+from wk_category_tiles import rasterize
 from wk_category_tiles.rasterize import _rasterize_one_tile, build_tiles
 
 FIXTURE_PATH = Path(__file__).parent / "fixtures" / "known_points.geojson"
@@ -89,3 +90,58 @@ def test_known_points_golden_categories_unchanged():
             assert is_set == (category in expected), (
                 f"{name}: category {category} bit mismatch (byte={byte:#04x})"
             )
+
+
+def test_build_tiles_shard_range_returns_only_tiles_in_range():
+    # known_points のフィクスチャは区画 (909, 403) に入る
+    features = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))["features"]
+    whole = build_tiles(features)
+    assert whole
+    inside = build_tiles(features, shard_range=(909, 403, 909, 403))
+    outside = build_tiles(features, shard_range=(0, 0, 10, 10))
+    assert inside == whole
+    assert outside == {}
+
+
+def test_build_tiles_shard_range_matches_whole_run_across_a_seam():
+    # 区画 (909,403) と (910,403) の境界(z14 の x=14560)をまたぐ公園
+    ty = lat_lon_to_tile(35.662, 139.70, 14)[1]
+    assert ty >> 4 == 403
+    west = tile_bounds(14, 14559, ty)[0]  # 区画 909 の東端のタイル
+    east = tile_bounds(14, 14560, ty)[2]  # 区画 910 の西端のタイル
+    park = {"type": "Feature", "tags": {"leisure": "park"},
+            "geometry": {"type": "Polygon", "coordinates": [[
+                [west + 0.001, 35.660], [east - 0.001, 35.660],
+                [east - 0.001, 35.664], [west + 0.001, 35.664], [west + 0.001, 35.660]]]}}
+    whole = build_tiles([park])
+    left = build_tiles([park], shard_range=(909, 403, 909, 403))
+    right = build_tiles([park], shard_range=(910, 403, 910, 403))
+    assert left and right
+    assert set(left).isdisjoint(right)
+    assert {**left, **right} == whole
+
+
+def test_build_tiles_shard_range_does_not_rasterize_tiles_outside_range(monkeypatch):
+    calls: list[tuple[int, int]] = []
+    real = rasterize._rasterize_one_tile
+
+    def recording(geometry, zoom, tile_x, tile_y, grid_size):
+        calls.append((tile_x, tile_y))
+        return real(geometry, zoom, tile_x, tile_y, grid_size)
+
+    monkeypatch.setattr(rasterize, "_rasterize_one_tile", recording)
+
+    features = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))["features"]
+    build_tiles(features, shard_range=(0, 0, 10, 10))
+    assert calls == []
+
+    ty = lat_lon_to_tile(35.662, 139.70, 14)[1]
+    west = tile_bounds(14, 14559, ty)[0]
+    east = tile_bounds(14, 14560, ty)[2]
+    park = {"type": "Feature", "tags": {"leisure": "park"},
+            "geometry": {"type": "Polygon", "coordinates": [[
+                [west + 0.001, 35.660], [east - 0.001, 35.660],
+                [east - 0.001, 35.664], [west + 0.001, 35.664], [west + 0.001, 35.660]]]}}
+    build_tiles([park], shard_range=(909, 403, 909, 403))
+    assert calls
+    assert all(x >> 4 == 909 for x, _ in calls)

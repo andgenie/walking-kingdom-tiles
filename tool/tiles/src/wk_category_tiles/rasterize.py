@@ -16,6 +16,7 @@ from shapely.ops import unary_union
 from shapely.prepared import prep
 
 from .classify import CATEGORY_BITS, BufferConfig, classify_tags, prepare_geometry
+from .sharding import ShardRange, shard_in_range, shard_key_for_tile
 from .mercator import (
     DEFAULT_GRID_SIZE,
     DEFAULT_ZOOM,
@@ -34,6 +35,7 @@ def build_tiles(
     zoom: int = DEFAULT_ZOOM,
     grid_size: int = DEFAULT_GRID_SIZE,
     buffer_config: BufferConfig | None = None,
+    shard_range: ShardRange | None = None,
 ) -> dict[TileKey, bytes]:
     """Classify, buffer, and rasterize GeoJSON ``features`` into tiles.
 
@@ -43,6 +45,10 @@ def build_tiles(
     Returns a sparse mapping: only tiles that contain at least one matching
     cell get an entry. Each value is a ``grid_size * grid_size`` bytes
     object (row-major, index = cell_y * grid_size + cell_x).
+
+    ``shard_range`` (z10区画の ``x0, y0, x1, y1``、両端を含む)を渡すと、その
+    範囲の区画に属するタイルだけを計算して返す。図形の結合は入力全体に
+    対して行うので、区画の境界をまたぐ図形も欠けない。
     """
 
     from shapely.geometry import shape
@@ -70,6 +76,10 @@ def build_tiles(
         bit = CATEGORY_BITS[category]
         merged = unary_union(geometries)
         for tile_x, tile_y in _covering_tiles(merged, zoom):
+            if shard_range is not None and not shard_in_range(
+                shard_key_for_tile(zoom, tile_x, tile_y), shard_range
+            ):
+                continue
             cells = _rasterize_one_tile(merged, zoom, tile_x, tile_y, grid_size)
             if not cells:
                 continue

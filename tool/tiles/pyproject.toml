@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wk-category-tiles"
-version = "0.1.0"
+version = "0.2.0"
 description = "Walking Kingdom category tile generation pipeline (green space / waterside / sanctuary), built from OSM-derived GeoJSON. See docs/architecture.md section 4 and docs/tile-data-license-research.md in the main repository for design rationale."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,6 +19,10 @@ dev = [
 
 [project.scripts]
 wk-build-tiles = "wk_category_tiles.cli:main"
+wk-shard-sqlite = "wk_category_tiles.shard_cli:main"
+wk-assemble-manifest = "wk_category_tiles.assemble_cli:main"
+wk-shard-labels = "wk_category_tiles.labels_cli:main"
+wk-build-japan = "wk_category_tiles.japan_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

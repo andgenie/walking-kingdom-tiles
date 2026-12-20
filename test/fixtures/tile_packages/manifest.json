@@ -1,0 +1,23 @@
+{
+  "attribution": "© OpenStreetMap contributors. Contains information from OpenStreetMap, which is made available under the Open Database License (ODbL) v1.0 (https://opendatacommons.org/licenses/odbl/1-0/, https://www.openstreetmap.org/copyright). The derived tile database is also available under ODbL v1.0.",
+  "generatedAt": "2026-09-06T00:00:00+00:00",
+  "manifestGeneration": 1,
+  "packages": [
+    {
+      "sha256": "fcd6bab503935971685a207b853ee5baa4be7f1f199d84d034734c872e4ce823",
+      "shardGeneration": 1,
+      "shardId": "tiles_z10_909_403",
+      "sizeBytes": 22791,
+      "url": "https://github.com/andgenie/walking-kingdom-tiles/releases/download/tiles-v20260906/tiles_z10_909_403.sqlite.gz",
+      "x": 909,
+      "y": 403
+    }
+  ],
+  "provenance": {
+    "pipeline": "osmium extract -> osmium tags-filter -> osmium export -> wk-build-tiles --shard-z10",
+    "source": "Geofabrik kanto-latest.osm.pbf (downloaded 2026-08-17T04:54:38Z), bbox=139.65,35.635,139.73,35.70 (Shibuya-ku area, Tokyo), pipeline: osmium extract -> osmium tags-filter -> osmium export",
+    "sourceSha256": "422cc79ad23f129690cc78bf670b1d2e964af067d04348976a42cd9cc996c22f",
+    "toolCommit": "d19eedc"
+  },
+  "schemaVersion": 1
+}
