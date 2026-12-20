@@ -92,11 +92,21 @@ wk-build-tiles --help
 `osmium` は別途インストールが必要です(macOS: `brew install osmium-tool`)。
 詳細は [tool/tiles/README.md](./tool/tiles/README.md) を参照してください。
 
-## 今後の予定
+## 配信パッケージ(GitHub Releases)
 
-現在はアプリに同梱している渋谷エリアのデータのみを置いています。
-今後、z10 タイル(約30km四方)単位に分割したパッケージを GitHub Releases で配信する
-予定です(その際も配布済みのリリースは削除しません)。
+z10 タイル(約30km四方)単位に分割したパッケージを GitHub Releases で配信しています。
+
+- `manifest.json`(リポジトリ直下、および最新の Release に添付): 配信中のパッケージの一覧。
+  各パッケージの URL・SHA-256・大きさ・世代を持ちます
+- 各パッケージ `tiles_z10_<x>_<y>.sqlite.gz`: 上記スキーマの SQLite を gzip したもの
+  (`meta` に `z10_x`・`z10_y` の列が加わります)
+- 配布済みの Release は削除しません(manifest が古い Release のファイルを指し続けることがあるため)
+
+### 配信の記録
+
+| Release | manifestGeneration | 内容 | 元データ |
+|---|---|---|---|
+| `tiles-v20260906` | 1 | 1パッケージ(`tiles_z10_909_403`、渋谷エリアの35タイル。`tiles/category_tiles.sqlite` と同じ内容) | 上の「生成記録」と同じ |
 
 ## ライセンス
 
